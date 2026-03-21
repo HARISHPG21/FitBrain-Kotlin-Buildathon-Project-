@@ -20,6 +20,7 @@ fun createHttpClient(): HttpClient = HttpClient(httpClientEngineFactory()) {
             ignoreUnknownKeys = true
             isLenient = true
             coerceInputValues = true
+            encodeDefaults = true
         })
     }
     install(Logging) {

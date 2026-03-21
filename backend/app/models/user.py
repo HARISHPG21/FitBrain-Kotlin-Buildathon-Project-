@@ -20,11 +20,16 @@ class UserProfile(BaseModel):
 
 
 class UserProfileCreate(BaseModel):
+    """
+    Mobile clients may omit age/weight/height/goal when using app defaults
+    (Ktor JSON often skips fields equal to Kotlin defaults unless encodeDefaults is on).
+    """
+
     name: str
-    age: int
-    weight_kg: float
-    height_cm: float
-    goal: str
+    age: int = 25
+    weight_kg: float = 70.0
+    height_cm: float = 175.0
+    goal: str = "stay_active"
     activity_level: str = "moderate"
     dietary_preferences: list[str] = []
     google_fit_connected: bool = False
