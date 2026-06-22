@@ -11,7 +11,7 @@ Built for a buildathon. Powered by **Google Gemini `gemini-3-flash-preview`** (P
 ```
 FitBrain/
 ├── backend/          ← FastAPI + SQLite + Gemini + APScheduler
-└── app/              ← Android Jetpack Compose (separate module)
+└── frontend/         ← Kotlin Compose Multiplatform (Android, iOS, Web, Desktop)
 ```
 
 ---
@@ -172,8 +172,37 @@ Switch to `USE_MOCK_DATA=false` and add OAuth tokens to use real Google Fit / Ou
 ## Docker
 
 ```bash
-cd FitBrain
 docker-compose up --build
+```
+
+---
+
+## Frontend Setup (Compose Multiplatform)
+
+Prerequisites: JDK 11+ and Android SDK configured.
+
+```bash
+cd frontend
+```
+
+### Run Web Application
+- **Wasm target** (faster, modern browsers):
+  ```bash
+  .\gradlew.bat :composeApp:wasmJsBrowserDevelopmentRun
+  ```
+- **JS target**:
+  ```bash
+  .\gradlew.bat :composeApp:jsBrowserDevelopmentRun
+  ```
+
+### Run Desktop (JVM) Application
+```bash
+.\gradlew.bat :composeApp:run
+```
+
+### Run Android Application
+```bash
+.\gradlew.bat :composeApp:assembleDebug
 ```
 
 ---
@@ -183,7 +212,7 @@ docker-compose up --build
 APScheduler fires `_run_morning_briefs()` every day at **06:30 AM IST**.
 Change timezone in `app/agent/scheduler.py` → `timezone="Your/Timezone"`.
 
-The brief is stored in SQLite so the Android app gets an **instant response** when it opens.
+The brief is stored in SQLite so the frontend app gets an **instant response** when it opens.
 
 ---
 
